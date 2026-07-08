@@ -1,3 +1,4 @@
+
 :root {
   --cranberry: #d21f63;
   --blue: #17458f;
@@ -22,13 +23,7 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  font-family:
-    Inter,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: var(--paper);
   line-height: 1.6;
 }
@@ -57,13 +52,10 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 22px;
-  height: 10vh;
   padding: 14px clamp(18px, 4vw, 54px);
   background: rgba(255, 255, 255, 0.94);
   border-bottom: 1px solid transparent;
-  transition:
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
   backdrop-filter: blur(16px);
 }
 
@@ -85,8 +77,6 @@ textarea {
   display: flex;
   align-items: center;
   gap: 4px;
-  height: 70px;
-  overflow: visible;
 }
 
 .main-nav > a,
@@ -170,7 +160,8 @@ textarea {
 
 .hero {
   position: relative;
-  min-height: 94vh;
+  min-height: 94vh; /* fallback for older browsers */
+  min-height: 94svh;
   display: grid;
   align-items: end;
   padding: 132px clamp(20px, 6vw, 82px) 58px;
@@ -196,11 +187,10 @@ textarea {
   z-index: 1;
   content: "";
   background: rgba(0, 0, 0, 0.65);
-}
-
+} 
 .hero-content {
   position: relative;
-  z-index: 5;
+  z-index: 1;
   width: min(790px, 100%);
   color: white;
 }
@@ -275,10 +265,7 @@ h3 {
   border-radius: 6px;
   font-weight: 800;
   cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .btn:hover {
@@ -364,14 +351,14 @@ h3 {
 
 .photo-stack img {
   width: 100%;
-  height: 430px;
+  height: clamp(220px, 40vw, 430px);
   object-fit: cover;
   border-radius: 8px;
   box-shadow: var(--shadow);
 }
 
 .photo-stack img:last-child {
-  height: 320px;
+  height: clamp(180px, 32vw, 320px);
 }
 
 .rotary-band {
@@ -497,11 +484,7 @@ h3 {
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: linear-gradient(
-    135deg,
-    rgba(23, 69, 143, 0.1),
-    rgba(212, 19, 103, 0.1)
-  );
+  background: linear-gradient(135deg, rgba(23, 69, 143, 0.1), rgba(212, 19, 103, 0.1));
 }
 
 .portrait-frame img {
@@ -552,10 +535,7 @@ h3 {
   border-radius: 8px;
   background: white;
   box-shadow: 0 16px 44px rgba(22, 32, 51, 0.1);
-  transition:
-    transform 0.22s ease,
-    box-shadow 0.22s ease,
-    border-color 0.22s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .project-card:hover {
@@ -572,9 +552,7 @@ h3 {
   width: 100%;
   height: 270px;
   object-fit: cover;
-  transition:
-    transform 0.35s ease,
-    filter 0.35s ease;
+  transition: transform 0.35s ease, filter 0.35s ease;
 }
 
 .project-card:hover img {
@@ -642,9 +620,7 @@ h3 {
   color: white;
   background: var(--blue);
   font-weight: 900;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .text-link:hover {
@@ -677,11 +653,7 @@ h3 {
 
 .project-hero::after {
   content: "";
-  background: linear-gradient(
-    90deg,
-    rgba(7, 18, 39, 0.84),
-    rgba(7, 18, 39, 0.44)
-  );
+  background: linear-gradient(90deg, rgba(7, 18, 39, 0.84), rgba(7, 18, 39, 0.44));
 }
 
 .project-hero-content {
@@ -794,7 +766,7 @@ h3 {
 .event-feature img {
   width: 100%;
   height: 100%;
-  min-height: 420px;
+  min-height: clamp(220px, 40vw, 420px);
   object-fit: cover;
 }
 
@@ -855,9 +827,7 @@ h3 {
   aspect-ratio: 1.2 / 1;
   object-fit: cover;
   border-radius: 8px;
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .gallery-grid img:hover {
@@ -869,11 +839,7 @@ h3 {
 }
 
 .meetings-section {
-  background: linear-gradient(
-    135deg,
-    rgba(23, 69, 143, 0.08),
-    rgba(212, 19, 103, 0.08)
-  );
+  background: linear-gradient(135deg, rgba(23, 69, 143, 0.08), rgba(212, 19, 103, 0.08));
 }
 
 .meeting-list li {
@@ -978,7 +944,6 @@ h3 {
   padding: 24px clamp(20px, 6vw, 82px);
   border-top: 1px solid var(--line);
   background: white;
-  
 }
 
 .site-footer img {
@@ -986,8 +951,8 @@ h3 {
   width: auto;
   object-fit: contain;
   object-position: left center;
-  margin-top: -4vh;
-  margin-bottom: -4vh;
+  margin-top: -2vh;
+  margin-bottom: -2vh;
 }
 
 .site-footer p {
@@ -1071,9 +1036,20 @@ svg {
   }
 }
 
+@media (max-width: 960px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 860px) {
   .hero {
     min-height: 88vh;
+    min-height: 88svh;
   }
 
   .hero-panel,
@@ -1117,8 +1093,12 @@ svg {
 
 @media (max-width: 620px) {
   .brand img {
-    width: min(250px, 68vw);
-    height: 44px;
+    height: 14vh;
+    width: auto;
+    object-fit: contain;
+    object-position: left center;
+    margin-top: -2vh;
+    margin-bottom: -2vh;
   }
 
   .hero {
@@ -1162,9 +1142,7 @@ svg {
 [data-animate] {
   opacity: 0;
   transform: translateY(26px);
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
+  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
 [data-animate].is-visible {
@@ -1192,10 +1170,18 @@ svg {
     transition: none;
   }
 }
+.brand img {
+  height: 14vh;
+  width: auto;
+  object-fit: contain;
+  object-position: left center;
+  margin-top: -2vh;
+  margin-bottom: -2vh;
+  }
 
 .partner-track {
   display: grid;
-  grid-template-columns: repeat(5, minmax(150px, 1fr));
+  grid-template-columns: repeat(2, minmax(150px, 1fr));
   gap: 14px;
 }
 
